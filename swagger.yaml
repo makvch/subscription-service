@@ -1,0 +1,133 @@
+openapi: 3.0.0
+info:
+  title: Subscription Service API
+  description: REST-сервис для агрегации данных об онлайн подписках пользователей (Тестовое задание)
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Локальный сервер
+
+paths:
+  /subscriptions:
+    get:
+      summary: Получить список всех подписок
+      responses:
+        '200':
+          description: Успешный ответ
+    post:
+      summary: Создать новую подписку
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRequest'
+      responses:
+        '201':
+          description: Подписка создана
+
+  /subscriptions/{id}:
+    get:
+      summary: Получить подписку по ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Успешный ответ
+    put:
+      summary: Обновить подписку
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRequest'
+      responses:
+        '200':
+          description: Подписка обновлена
+    delete:
+      summary: Удалить подписку
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Подписка удалена
+
+  /subscriptions/calculate:
+    post:
+      summary: Подсчитать суммарную стоимость подписок за период
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalculateRequest'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_cost:
+                    type: integer
+
+components:
+  schemas:
+    CreateRequest:
+      type: object
+      required:
+        - service_name
+        - price
+        - user_id
+        - start_date
+      properties:
+        service_name:
+          type: string
+          example: "Yandex Plus"
+        price:
+          type: integer
+          example: 400
+        user_id:
+          type: string
+          example: "60601fee-2bf1-4721-ae6f-7636e79a0cba"
+        start_date:
+          type: string
+          example: "07-2025"
+        end_date:
+          type: string
+          example: "12-2025"
+
+    CalculateRequest:
+      type: object
+      required:
+        - start_period
+        - end_period
+      properties:
+        user_id:
+          type: string
+          example: "60601fee-2bf1-4721-ae6f-7636e79a0cba"
+        service_name:
+          type: string
+          example: "Yandex Plus"
+        start_period:
+          type: string
+          example: "07-2025"
+        end_period:
+          type: string
+          example: "08-2025"
